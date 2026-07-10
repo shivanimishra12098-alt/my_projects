@@ -1,0 +1,37 @@
+{
+  "status": "success",
+  "results": [
+    {
+      "status": "success",
+      "filename": "pixel-background-cozy-skyline.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa3cycaiyq/pixel-background-cozy-skyline.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa3cycaiyq/pixel-background-cozy-skyline.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa3cycaiyq/pixel-background-cozy-skyline.png"
+    },
+    {
+      "status": "success",
+      "filename": "pixel-avatar-girl-macbook.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa3rqcaiya/pixel-avatar-girl-macbook.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa3rqcaiya/pixel-avatar-girl-macbook.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa3rqcaiya/pixel-avatar-girl-macbook.png"
+    },
+    {
+      "status": "success",
+      "filename": "pixel-magnifying-glass-icon.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa4aicaiza/pixel-magnifying-glass-icon.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa4aicaiza/pixel-magnifying-glass-icon.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa4aicaiza/pixel-magnifying-glass-icon.png"
+    },
+    {
+      "status": "success",
+      "filename": "pixel-detective-room-scene.png",
+      "url": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa4oycaizq/pixel-detective-room-scene.png",
+      "path": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa4oycaizq/pixel-detective-room-scene.png",
+      "absolute_path": "https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa4oycaizq/pixel-detective-room-scene.png"
+    }
+  ],
+  "success_count": 4,
+  "failed_count": 0,
+  "running_count": 0,
+  "message": "Generated 4/4 images total"
+}

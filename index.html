@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link data-mgx-overview="icon" rel="icon" href="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/DefaultAppLogo.png" />
+    <title data-mgx-overview="title">Detective Portfolio - Who is Shivani?</title>
+    <link rel="stylesheet" href="./style.css">
+    <meta data-mgx-overview="description" name="description" content="A pixel art detective game portfolio - solve the mystery of Who is Shivani?" />
+    <meta data-mgx-overview="og:title" property="og:title" content="Detective Portfolio - Who is Shivani?" />
+    <meta data-mgx-overview="og:description" property="og:description" content="A pixel art detective game portfolio - solve the mystery of Who is Shivani?" />
+    <meta data-mgx-overview="og:image" property="og:image" content="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/DefaultAppLogo.png" />
+    <meta data-mgx-overview="twitter:title" name="twitter:title" content="Detective Portfolio - Who is Shivani?" />
+    <meta data-mgx-overview="twitter:description" name="twitter:description" content="A pixel art detective game portfolio - solve the mystery of Who is Shivani?" />
+    <meta data-mgx-overview="twitter:image" name="twitter:image" content="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/DefaultAppLogo.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Intro Screen -->
+    <div id="intro-screen" class="screen active">
+        <div class="intro-content">
+            <div class="pixel-border intro-box">
+                <h1 class="glitch-text">🔍 CASE FILE #001</h1>
+                <div class="typewriter-container">
+                    <p id="intro-text" class="typewriter"></p>
+                </div>
+                <div class="magnifying-glass-icon">
+                    <img src="https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa4aicaiza/pixel-magnifying-glass-icon.png" alt="Magnifying Glass" class="pixel-img magnify-bounce">
+                </div>
+                <button id="start-btn" class="pixel-btn" style="display:none;">
+                    ▶ START INVESTIGATION
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detective Room Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="case-title">📁 CASE: Who is Shivani?</div>
+            <div class="clue-counter">
+                <span id="clue-count">0</span>/5 CLUES FOUND
+            </div>
+        </div>
+
+        <div class="detective-room">
+            <!-- Room Background -->
+            <div class="room-bg">
+                <img src="https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa4oycaizq/pixel-detective-room-scene.png" alt="Detective Room" class="room-image">
+            </div>
+
+            <!-- Clickable Hotspots -->
+            <div class="hotspots">
+                <div class="hotspot" id="hotspot-education" data-clue="education" title="Inspect the bookshelf">
+                    <div class="hotspot-glow"></div>
+                    <span class="hotspot-icon">📚</span>
+                    <span class="hotspot-label">Bookshelf</span>
+                </div>
+                <div class="hotspot" id="hotspot-experience" data-clue="experience" title="Check the desk notes">
+                    <div class="hotspot-glow"></div>
+                    <span class="hotspot-icon">📝</span>
+                    <span class="hotspot-label">Desk Notes</span>
+                </div>
+                <div class="hotspot" id="hotspot-projects" data-clue="projects" title="Examine the computer">
+                    <div class="hotspot-glow"></div>
+                    <span class="hotspot-icon">💻</span>
+                    <span class="hotspot-label">Computer</span>
+                </div>
+                <div class="hotspot" id="hotspot-skills" data-clue="skills" title="Look at the toolbox">
+                    <div class="hotspot-glow"></div>
+                    <span class="hotspot-icon">🧰</span>
+                    <span class="hotspot-label">Toolbox</span>
+                </div>
+                <div class="hotspot" id="hotspot-certificates" data-clue="certificates" title="Check the wall frame">
+                    <div class="hotspot-glow"></div>
+                    <span class="hotspot-icon">🏆</span>
+                    <span class="hotspot-label">Wall Frame</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clue Modal -->
+        <div id="clue-modal" class="modal hidden">
+            <div class="modal-content pixel-border">
+                <div class="modal-header">
+                    <span id="modal-title" class="modal-title">CLUE FOUND!</span>
+                    <button id="close-modal" class="pixel-btn-small">✕</button>
+                </div>
+                <div id="modal-body" class="modal-body"></div>
+                <button id="modal-close-btn" class="pixel-btn">GOT IT ✓</button>
+            </div>
+        </div>
+
+        <!-- Solve Case Button -->
+        <div id="solve-section" class="solve-section hidden">
+            <div class="all-clues-found">
+                <p>🎉 ALL CLUES COLLECTED!</p>
+                <button id="solve-btn" class="pixel-btn solve-btn">
+                    🔓 SOLVE THE CASE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Resume Screen -->
+    <div id="resume-screen" class="screen">
+        <div class="resume-container">
+            <div class="resume-header pixel-border">
+                <div class="resume-avatar">
+                    <img src="https://mgx-backend-cdn.metadl.com/generate/images/1415858/2026-07-09/seqa3rqcaiya/pixel-avatar-girl-macbook.png" alt="Shivani Avatar" class="avatar-img">
+                </div>
+                <div class="resume-title-section">
+                    <h1 class="case-solved-title">🔓 CASE SOLVED!</h1>
+                    <h2 class="resume-name">SHIVANI MISHRA</h2>
+                    <p class="resume-subtitle">B.Tech CSE-AIMLstudent| Web Developer</p>
+                    <div class="contact-links">
+                        <span>📍 Ghaziabad, UP, India</span>
+                        <span>📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5b2833322d3a353236322833293a6a696b62631b3c363a323775383436">[email&#160;protected]</a></span>
+                        <a href="https://www.linkedin.com/in/shivani-mishra-5976893bb" target="_blank">💼 LinkedIn</a>
+                        <span>💻 GitHub</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resume-body">
+                <!-- About Me -->
+                <div class="resume-section pixel-border fade-in">
+                    <h3>👤 ABOUT ME</h3>
+                    <p>Hi, I'm Shivani Mishra, a first-year computer science and Engineering student at ABES Engineering College. I'm passionate about web development and enjoy creating responsive, user-friendly websites that combine functionality with clean design. I love learning new technologies, building real-world projects, and continuously improving my programming and frontend development skills. My goal is to grow as a software developer while contributing to innovative and impactful solutions.</p>
+                </div>
+
+                <!-- Education -->
+                <div class="resume-section pixel-border fade-in">
+                    <h3>📚 EDUCATION</h3>
+                    <div class="resume-item">
+                        <strong>Bachelor of Technology (B.Tech) in ECE</strong>
+                        <p>ABES Engineering College (2025–2029, Expected)</p>
+                    </div>
+                    <div class="resume-item">
+                        <strong>Class 12 (CBSE)</strong>
+                        <p>Score: 83%</p>
+                    </div>
+                    <div class="resume-item">
+                        <strong>Class 10 (CBSE)</strong>
+                        <p>Score: 87%</p>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="resume-section pixel-border fade-in">
+                    <h3>💼 EXPERIENCE</h3>
+                    <div class="resume-item">
+                        <strong>Personal Projects</strong>
+                        <p>Developed two web development projects to strengthen frontend development and problem-solving skills. Gained practical experience in building responsive websites and user-friendly interfaces.</p>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="resume-section pixel-border fade-in">
+                    <h3>🛒 PROJECTS</h3>
+                    <div class="resume-item">
+                        <strong>E-Commerce Website</strong>
+                        <p>Built a responsive e-commerce website featuring product listings, shopping cart functionality, and a clean, modern interface.</p>
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                    <div class="resume-item">
+                        <strong>Personal Portfolio Website</strong>
+                        <p>Designed and developed a responsive personal portfolio to showcase projects, skills, and contact information.</p>
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="resume-section pixel-border fade-in">
+                    <h3>🧰 SKILLS</h3>
+                    <div class="skills-grid">
+                        <div class="skill-category">
+                            <strong>Programming</strong>
+                            <div class="skill-tags">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <strong>Frontend</strong>
+                            <div class="skill-tags">
+                                <span class="tech-tag">HTML</span>
+                                <span class="tech-tag">CSS</span>
+                                <span class="tech-tag">JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <strong>Tools</strong>
+                            <div class="skill-tags">
+                                <span class="tech-tag">Git</span>
+                                <span class="tech-tag">GitHub</span>
+                                <span class="tech-tag">VS Code</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <strong>Soft Skills</strong>
+                            <div class="skill-tags">
+                                <span class="tech-tag">Communication</span>
+                                <span class="tech-tag">Teamwork</span>
+                                <span class="tech-tag">Problem Solving</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificates -->
+                <div class="resume-section pixel-border fade-in">
+                    <h3>🏆 CERTIFICATES</h3>
+                    <div class="resume-item">
+                        <strong>JavaScript Essentials for Modern Web Development</strong>
+                        <p>Infosys Springboard — Completed June 2, 2026</p>
+                        <span class="tech-tag">Infosys</span>
+                    </div>
+                    <div class="resume-item">
+                        <strong>Foundations in Generative AI</strong>
+                        <p>IBM SkillsBuild</p>
+                        <span class="tech-tag">IBM</span>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div class="resume-section pixel-border fade-in">
+                    <h3>📬 CONTACT</h3>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <span>📍</span> Ghaziabad, Uttar Pradesh, India
+                        </div>
+                        <div class="contact-item">
+                            <span>📧</span> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c9baa1a0bfa8a7a0a4a0baa1bba8f8fbf9f0f189aea4a8a0a5e7aaa6a4">[email&#160;protected]</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>💼</span> <a href="https://www.linkedin.com/in/shivani-mishra-5976893bb" target="_blank">LinkedIn Profile</a>
+                        </div>
+                        <div class="contact-item">
+                            <span>💻</span> GitHub (Coming Soon)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resume-footer pixel-border">
+                <p>🎮 Thanks for playing! Case closed by Detective [You]</p>
+                <button id="replay-btn" class="pixel-btn">🔄 REPLAY INVESTIGATION</button>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="module" src="./script.js"></script>
+</body>
+
+</html>
