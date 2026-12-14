@@ -1,0 +1,11 @@
+# Python packages for the notebooks and scripts (Python 3.9+)
+pandas
+numpy
+matplotlib
+seaborn
+jupyter
+geonamescache      # offline ISO3 / continent / population reference used in data_cleaning.ipynb
+
+# Only needed to regenerate PDFs and figures (scripts/)
+reportlab
+graphviz           # also install the Graphviz program itself (provides the "dot" command)

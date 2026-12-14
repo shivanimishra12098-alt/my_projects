@@ -1,0 +1,4 @@
+expression DataFolder = "C:\Users\hp\Downloads\COVID-Disease-Trend-Analysis\COVID-Disease-Trend-Analysis\documentation\dataset\star_schema" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: ba1ef884-4833-527e-97bd-8eb82d815f15
+
+	annotation PBI_ResultType = Text

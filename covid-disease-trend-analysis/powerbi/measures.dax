@@ -1,0 +1,94 @@
+// =====================================================================================
+// DAX measures for covid_dashboard.pbix
+// Model:  fact_covid_daily[date_id]     -> dim_date[date_id]         (many-to-one, single direction)
+//         fact_covid_daily[location_id] -> dim_location[location_id] (many-to-one, single direction)
+// Mark dim_date as the date table on dim_date[full_date] (Table tools > Mark as date table).
+// Create an empty table named "_Measures" (Home > Enter data) and add every measure below to it.
+//
+// KEY IDEA: confirmed, deaths, recovered and active are CUMULATIVE snapshots. Adding them over several
+// days would double count, so those measures take the value on the LAST date in the current filter.
+// daily_new_* are flows, so they are summed.
+// Written to standard DAX patterns; not executed in Power BI Desktop here. Check each card against
+// the SQL results (analysis_queries.sql Q1) after you build it.
+// =====================================================================================
+
+// ----------------------------- Snapshot measures (cumulative) ---------------------------
+Confirmed =
+CALCULATE ( SUM ( fact_covid_daily[confirmed] ), LASTDATE ( dim_date[full_date] ) )
+
+Deaths =
+CALCULATE ( SUM ( fact_covid_daily[deaths] ), LASTDATE ( dim_date[full_date] ) )
+
+Recovered =
+CALCULATE ( SUM ( fact_covid_daily[recovered] ), LASTDATE ( dim_date[full_date] ) )
+
+Active =
+CALCULATE ( SUM ( fact_covid_daily[active] ), LASTDATE ( dim_date[full_date] ) )
+
+// ----------------------------- Flow measures (summed) -----------------------------------
+New Cases = SUM ( fact_covid_daily[daily_new_cases] )          // net change, can be negative
+New Deaths = SUM ( fact_covid_daily[daily_new_deaths] )
+New Recovered = SUM ( fact_covid_daily[daily_new_recovered] )
+
+// ----------------------------- Rates ------------------------------------------------------
+Case Fatality Rate % = DIVIDE ( [Deaths], [Confirmed] )          // format as Percentage, 2 decimals
+Recovery Rate % = DIVIDE ( [Recovered], [Confirmed] )            // format as Percentage, 1 decimal
+Confirmed per 100K =
+DIVIDE ( [Confirmed], SUM ( dim_location[population] ) ) * 100000
+Deaths per 100K =
+DIVIDE ( [Deaths], SUM ( dim_location[population] ) ) * 100000
+
+// ----------------------------- Trend measures ---------------------------------------------
+// 7-day average of net new cases; blank until a full 7 days exist (matches the SQL and Python)
+New Cases 7D Avg =
+VAR _days = DATESINPERIOD ( dim_date[full_date], MAX ( dim_date[full_date] ), -7, DAY )
+RETURN
+    IF ( COUNTROWS ( _days ) = 7, AVERAGEX ( _days, [New Cases] ) )
+
+New Deaths 7D Avg =
+VAR _days = DATESINPERIOD ( dim_date[full_date], MAX ( dim_date[full_date] ), -7, DAY )
+RETURN
+    IF ( COUNTROWS ( _days ) = 7, AVERAGEX ( _days, [New Deaths] ) )
+
+Avg Daily New Cases =
+DIVIDE ( [New Cases], DISTINCTCOUNT ( dim_date[full_date] ) )
+
+// Month-on-month change of the DAILY AVERAGE (fair for partial months). Use with dim_date[year_month] on the axis.
+Avg Daily Cases MoM % =
+VAR _cur  = [Avg Daily New Cases]
+VAR _prev = CALCULATE ( [Avg Daily New Cases], PREVIOUSMONTH ( dim_date[full_date] ) )
+RETURN
+    IF ( NOT ISBLANK ( _prev ), DIVIDE ( _cur - _prev, _prev ) )
+
+// ----------------------------- Hotspots: last 14 days vs the 14 before -------------------
+// Anchored to the latest date in the data, so it does not move with the date slicer.
+Cases Last 14D =
+VAR _end = CALCULATE ( MAX ( dim_date[full_date] ), ALL ( dim_date ) )
+RETURN
+    CALCULATE ( [New Cases], DATESBETWEEN ( dim_date[full_date], _end - 13, _end ) )
+
+Cases Prev 14D =
+VAR _end = CALCULATE ( MAX ( dim_date[full_date] ), ALL ( dim_date ) )
+RETURN
+    CALCULATE ( [New Cases], DATESBETWEEN ( dim_date[full_date], _end - 27, _end - 14 ) )
+
+Hotspot Growth % =
+DIVIDE ( [Cases Last 14D] - [Cases Prev 14D], [Cases Prev 14D] )
+
+// ----------------------------- Rankings and shares -----------------------------------------
+Share of World Cases % =
+DIVIDE ( [Confirmed], CALCULATE ( [Confirmed], ALL ( dim_location ) ) )
+
+Rank by Confirmed =
+IF ( [Confirmed] > 0, RANKX ( ALL ( dim_location[country_name] ), [Confirmed], , DESC, Dense ) )
+
+Peak Daily Cases =
+MAXX ( VALUES ( dim_date[full_date] ), [New Cases] )
+
+// ----------------------------- Data quality -------------------------------------------------
+Negative Corrections = SUM ( fact_covid_daily[negative_correction_flag] )
+Negative Active Rows = SUM ( fact_covid_daily[negative_active_flag] )
+
+// ----------------------------- Labels -------------------------------------------------------
+Data As Of Label =
+"Data as of " & FORMAT ( CALCULATE ( MAX ( dim_date[full_date] ), ALL ( dim_date ) ), "d mmm yyyy" )

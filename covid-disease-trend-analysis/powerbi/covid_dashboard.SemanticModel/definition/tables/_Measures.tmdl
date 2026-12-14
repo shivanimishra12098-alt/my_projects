@@ -1,0 +1,156 @@
+table _Measures
+	lineageTag: 89e423be-0418-5dca-8329-5da44032cd7f
+
+	measure Confirmed = CALCULATE ( SUM ( fact_covid_daily[confirmed] ), LASTDATE ( dim_date[full_date] ) )
+		formatString: #,##0
+		displayFolder: 01 Snapshot
+		lineageTag: 3d460096-853b-5657-b402-4d9f859753f4
+
+	measure Deaths = CALCULATE ( SUM ( fact_covid_daily[deaths] ), LASTDATE ( dim_date[full_date] ) )
+		formatString: #,##0
+		displayFolder: 01 Snapshot
+		lineageTag: f78361f8-4a72-5545-98b5-45eaeea60cbf
+
+	measure Recovered = CALCULATE ( SUM ( fact_covid_daily[recovered] ), LASTDATE ( dim_date[full_date] ) )
+		formatString: #,##0
+		displayFolder: 01 Snapshot
+		lineageTag: 64e64727-1129-58e4-bf00-9644489cb4be
+
+	measure Active = CALCULATE ( SUM ( fact_covid_daily[active] ), LASTDATE ( dim_date[full_date] ) )
+		formatString: #,##0
+		displayFolder: 01 Snapshot
+		lineageTag: 13dfad2d-fb65-5126-9dfd-ccf1dfdd6f91
+
+	measure 'New Cases' = SUM ( fact_covid_daily[daily_new_cases] )
+		formatString: #,##0
+		displayFolder: 02 Flows
+		lineageTag: 0fbb3bde-e150-59b6-9489-862f7be8ef9d
+
+	measure 'New Deaths' = SUM ( fact_covid_daily[daily_new_deaths] )
+		formatString: #,##0
+		displayFolder: 02 Flows
+		lineageTag: 466c158a-2e6d-5813-91ca-582367196c37
+
+	measure 'New Recovered' = SUM ( fact_covid_daily[daily_new_recovered] )
+		formatString: #,##0
+		displayFolder: 02 Flows
+		lineageTag: a675732b-e507-5054-b371-e9b77c373883
+
+	measure 'Case Fatality Rate %' = DIVIDE ( [Deaths], [Confirmed] )
+		formatString: 0.00%
+		displayFolder: 03 Rates
+		lineageTag: 6ec2536f-6d54-5c83-83f9-0a0994b73341
+
+	measure 'Recovery Rate %' = DIVIDE ( [Recovered], [Confirmed] )
+		formatString: 0.0%
+		displayFolder: 03 Rates
+		lineageTag: 32444f1f-2d61-504a-9ba1-3d8fdc19a7d9
+
+	measure 'Confirmed per 100K' = DIVIDE ( [Confirmed], SUM ( dim_location[population] ) ) * 100000
+		formatString: #,##0.0
+		displayFolder: 03 Rates
+		lineageTag: a2212d1d-eeba-5441-bda2-556a3e15af53
+
+	measure 'Deaths per 100K' = DIVIDE ( [Deaths], SUM ( dim_location[population] ) ) * 100000
+		formatString: #,##0.0
+		displayFolder: 03 Rates
+		lineageTag: 324d30ba-cee8-5b01-ae71-f5c997eececc
+
+	measure 'New Cases 7D Avg' = ```
+			VAR _days = DATESINPERIOD ( dim_date[full_date], MAX ( dim_date[full_date] ), -7, DAY )
+			RETURN
+			    IF ( COUNTROWS ( _days ) = 7, AVERAGEX ( _days, [New Cases] ) )
+			```
+		formatString: #,##0
+		displayFolder: 04 Trends & Hotspots
+		lineageTag: 75978bef-1985-57f2-85f1-8f3d30a2461a
+
+	measure 'New Deaths 7D Avg' = ```
+			VAR _days = DATESINPERIOD ( dim_date[full_date], MAX ( dim_date[full_date] ), -7, DAY )
+			RETURN
+			    IF ( COUNTROWS ( _days ) = 7, AVERAGEX ( _days, [New Deaths] ) )
+			```
+		formatString: #,##0
+		displayFolder: 04 Trends & Hotspots
+		lineageTag: 1bc35d96-938c-56a1-883c-d487be5b9f14
+
+	measure 'Avg Daily New Cases' = DIVIDE ( [New Cases], DISTINCTCOUNT ( dim_date[full_date] ) )
+		formatString: #,##0
+		displayFolder: 04 Trends & Hotspots
+		lineageTag: 13efcb5d-1d5b-5374-a42c-ec49c6b9d465
+
+	measure 'Avg Daily Cases MoM %' = ```
+			VAR _cur  = [Avg Daily New Cases]
+			VAR _prev = CALCULATE ( [Avg Daily New Cases], PREVIOUSMONTH ( dim_date[full_date] ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _prev ), DIVIDE ( _cur - _prev, _prev ) )
+			```
+		formatString: 0.0%
+		displayFolder: 04 Trends & Hotspots
+		lineageTag: e989f083-17f8-5d82-a1bd-6a93b190158c
+
+	measure 'Cases Last 14D' = ```
+			VAR _end = CALCULATE ( MAX ( dim_date[full_date] ), ALL ( dim_date ) )
+			RETURN
+			    CALCULATE ( [New Cases], DATESBETWEEN ( dim_date[full_date], _end - 13, _end ) )
+			```
+		formatString: #,##0
+		displayFolder: 04 Trends & Hotspots
+		lineageTag: 9693e77d-a236-56bc-9f1b-1701554252d5
+
+	measure 'Cases Prev 14D' = ```
+			VAR _end = CALCULATE ( MAX ( dim_date[full_date] ), ALL ( dim_date ) )
+			RETURN
+			    CALCULATE ( [New Cases], DATESBETWEEN ( dim_date[full_date], _end - 27, _end - 14 ) )
+			```
+		formatString: #,##0
+		displayFolder: 04 Trends & Hotspots
+		lineageTag: e5e5c387-efb5-5638-83b5-500130fb29db
+
+	measure 'Hotspot Growth %' = DIVIDE ( [Cases Last 14D] - [Cases Prev 14D], [Cases Prev 14D] )
+		formatString: 0.0%
+		displayFolder: 04 Trends & Hotspots
+		lineageTag: a5421ff5-7f8c-51b9-8b54-4a9e504dfba6
+
+	measure 'Share of World Cases %' = DIVIDE ( [Confirmed], CALCULATE ( [Confirmed], ALL ( dim_location ) ) )
+		formatString: 0.0%
+		displayFolder: 05 Rankings
+		lineageTag: f5081cb8-a7c7-51f8-8f66-1c87a8104967
+
+	measure 'Rank by Confirmed' = IF ( [Confirmed] > 0, RANKX ( ALL ( dim_location[country_name] ), [Confirmed], , DESC, Dense ) )
+		formatString: 0
+		displayFolder: 05 Rankings
+		lineageTag: c30754a5-c541-5744-9b17-75ac133b904c
+
+	measure 'Peak Daily Cases' = MAXX ( VALUES ( dim_date[full_date] ), [New Cases] )
+		formatString: #,##0
+		displayFolder: 05 Rankings
+		lineageTag: 094c99f8-5df8-5a53-85ef-80189535c28f
+
+	measure 'Negative Corrections' = SUM ( fact_covid_daily[negative_correction_flag] )
+		formatString: #,##0
+		displayFolder: 06 Data Quality
+		lineageTag: cbf8be0b-6d41-5d1d-a2a5-fe4b60077751
+
+	measure 'Negative Active Rows' = SUM ( fact_covid_daily[negative_active_flag] )
+		formatString: #,##0
+		displayFolder: 06 Data Quality
+		lineageTag: 8a7e248c-eabc-54ed-8f6b-6c4688bd91f2
+
+	measure 'Data As Of Label' = "Data as of " & FORMAT ( CALCULATE ( MAX ( dim_date[full_date] ), ALL ( dim_date ) ), "d mmm yyyy" )
+		displayFolder: 07 Labels
+		lineageTag: 395f954a-7afb-5879-94db-0053d8514fed
+
+	column Dummy
+		dataType: boolean
+		isHidden
+		formatString: "TRUE";"TRUE";"FALSE"
+		lineageTag: 56a2a460-4b6e-5fcd-be12-00a037948031
+		summarizeBy: none
+		sourceColumn: [Dummy]
+
+	partition _Measures = calculated
+		mode: import
+		source = row("Dummy", false)
+
+	annotation PBI_Id = 028f11bce6a55a87820b6748d2bc4504

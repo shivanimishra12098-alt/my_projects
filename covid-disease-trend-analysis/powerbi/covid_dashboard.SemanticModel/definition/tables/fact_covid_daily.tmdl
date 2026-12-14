@@ -1,0 +1,121 @@
+table fact_covid_daily
+	lineageTag: 11ec9db3-ec67-54f9-8e68-f94e2f411c1b
+
+	column date_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9ccd6864-d51f-5ff1-bb81-933e34bf7c3a
+		summarizeBy: none
+		sourceColumn: date_id
+
+	column location_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5f8107f2-d37d-5b47-ab97-a6760cc4a5cc
+		summarizeBy: none
+		sourceColumn: location_id
+
+	column confirmed
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e931c197-74da-5ecc-a0df-442e4cfe006c
+		summarizeBy: sum
+		sourceColumn: confirmed
+
+	column deaths
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f83caa21-2df9-5f5a-9854-17184d5ab0f2
+		summarizeBy: sum
+		sourceColumn: deaths
+
+	column recovered
+		dataType: int64
+		formatString: #,##0
+		lineageTag: ebc30948-5eec-5d2d-9935-80f02b586f6a
+		summarizeBy: sum
+		sourceColumn: recovered
+
+	column active
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 31fbec5d-65bc-5fef-88b9-101ccf4b2499
+		summarizeBy: sum
+		sourceColumn: active
+
+	column daily_new_cases
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 5bf3df3b-2be3-563d-88d7-96deb0f51977
+		summarizeBy: sum
+		sourceColumn: daily_new_cases
+
+	column daily_new_deaths
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e38c0215-0496-5e5e-9cc7-ceebd85d8e9c
+		summarizeBy: sum
+		sourceColumn: daily_new_deaths
+
+	column daily_new_recovered
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 76372fc2-0b15-5a56-9705-e6349440f7d1
+		summarizeBy: sum
+		sourceColumn: daily_new_recovered
+
+	column source_new_cases
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: cf33498f-6699-5eec-9f32-7a4887f9901f
+		summarizeBy: sum
+		sourceColumn: source_new_cases
+
+	column source_new_deaths
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 9228b610-014f-567a-ab25-baeef3361c2e
+		summarizeBy: sum
+		sourceColumn: source_new_deaths
+
+	column source_new_recovered
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 71e1c65c-36b8-5bc5-b148-d101cafa625a
+		summarizeBy: sum
+		sourceColumn: source_new_recovered
+
+	column negative_correction_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 88193703-ff28-5dc5-8f55-0d41bc8c9a5c
+		summarizeBy: sum
+		sourceColumn: negative_correction_flag
+
+	column negative_active_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d268afc-72aa-552d-be4d-1de35268a9ce
+		summarizeBy: sum
+		sourceColumn: negative_active_flag
+
+	partition fact_covid_daily = m
+		mode: import
+		source =
+			let
+			    Source   = Csv.Document(File.Contents(DataFolder & "\fact_covid_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed    = Table.TransformColumnTypes(Promoted, {
+			        {"date_id", Int64.Type}, {"location_id", Int64.Type}, {"confirmed", Int64.Type}, {"deaths", Int64.Type},
+			        {"recovered", Int64.Type}, {"active", Int64.Type}, {"daily_new_cases", Int64.Type}, {"daily_new_deaths", Int64.Type},
+			        {"daily_new_recovered", Int64.Type}, {"source_new_cases", Int64.Type}, {"source_new_deaths", Int64.Type},
+			        {"source_new_recovered", Int64.Type}, {"negative_correction_flag", Int64.Type}, {"negative_active_flag", Int64.Type}}, "en-US")
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table

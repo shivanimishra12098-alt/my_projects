@@ -1,0 +1,18 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+	annotation PBI_QueryOrder = ["DataFolder","dim_date","dim_location","fact_covid_daily"]
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+	ref table dim_date
+	ref table dim_location
+	ref table fact_covid_daily
+	ref table _Measures
+
+	ref expression DataFolder

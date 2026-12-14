@@ -1,0 +1,7 @@
+relationship 49fb16e0-f324-5ea5-a3ec-6bbda5b73ef9
+	fromColumn: fact_covid_daily.date_id
+	toColumn: dim_date.date_id
+
+relationship 08f8ee57-4caf-537a-b98a-1e38c0b4096f
+	fromColumn: fact_covid_daily.location_id
+	toColumn: dim_location.location_id

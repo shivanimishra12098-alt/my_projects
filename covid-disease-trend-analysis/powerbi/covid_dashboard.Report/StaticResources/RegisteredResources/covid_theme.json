@@ -1,0 +1,23 @@
+{
+  "name": "COVID Trend Navy-Teal",
+  "dataColors": ["#13808B", "#0B2545", "#F28C28", "#C8372D", "#6B7280", "#7FB7BE", "#F6B26B", "#8DA9C4"],
+  "background": "#FFFFFF",
+  "foreground": "#0B2545",
+  "tableAccent": "#13808B",
+  "good": "#13808B",
+  "neutral": "#F28C28",
+  "bad": "#C8372D",
+  "maximum": "#0B2545",
+  "center": "#7FB7BE",
+  "minimum": "#EEF3F6",
+  "textClasses": {
+    "title":  { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#0B2545" },
+    "label":  { "fontFace": "Segoe UI", "fontSize": 10, "color": "#6B7280" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#0B2545" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#0B2545" }
+  },
+  "visualStyles": {
+    "page": { "*": { "background": [ { "color": { "solid": { "color": "#F4F6F8" } }, "transparency": 0 } ] } },
+    "*": { "*": { "visualHeader": [ { "show": false } ] } }
+  }
+}

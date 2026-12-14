@@ -1,0 +1,188 @@
+location_id,country_name,source_country_name,iso3,continent,who_region,population,latitude,longitude
+1,Afghanistan,Afghanistan,AFG,Asia,Eastern Mediterranean,37172386,33.9391,67.71
+2,Albania,Albania,ALB,Europe,Europe,2866376,41.1533,20.1683
+3,Algeria,Algeria,DZA,Africa,Africa,42228429,28.0339,1.6596
+4,Andorra,Andorra,AND,Europe,Europe,77006,42.5063,1.5218
+5,Angola,Angola,AGO,Africa,Africa,30809762,-11.2027,17.8739
+6,Antigua and Barbuda,Antigua and Barbuda,ATG,North America,Americas,96286,17.0608,-61.7964
+7,Argentina,Argentina,ARG,South America,Americas,44494502,-38.4161,-63.6167
+8,Armenia,Armenia,ARM,Asia,Europe,3090500,40.0691,45.0382
+9,Australia,Australia,AUS,Oceania,Western Pacific,24992369,-32.1063,141.3555
+10,Austria,Austria,AUT,Europe,Europe,8847037,47.5162,14.5501
+11,Azerbaijan,Azerbaijan,AZE,Asia,Europe,10224900,40.1431,47.5769
+12,Bahamas,Bahamas,BHS,North America,Americas,385640,25.0259,-78.0359
+13,Bahrain,Bahrain,BHR,Asia,Eastern Mediterranean,1569439,26.0275,50.55
+14,Bangladesh,Bangladesh,BGD,Asia,South-East Asia,161356039,23.685,90.3563
+15,Barbados,Barbados,BRB,North America,Americas,286641,13.1939,-59.5432
+16,Belarus,Belarus,BLR,Europe,Europe,9485386,53.7098,27.9534
+17,Belgium,Belgium,BEL,Europe,Europe,11422068,50.8333,4.4699
+18,Belize,Belize,BLZ,North America,Americas,383071,17.1899,-88.4976
+19,Benin,Benin,BEN,Africa,Africa,11485048,9.3077,2.3158
+20,Bhutan,Bhutan,BTN,Asia,South-East Asia,754394,27.5142,90.4336
+21,Bolivia,Bolivia,BOL,South America,Americas,11353142,-16.2902,-63.5887
+22,Bosnia and Herzegovina,Bosnia and Herzegovina,BIH,Europe,Europe,3323929,43.9159,17.6791
+23,Botswana,Botswana,BWA,Africa,Africa,2254126,-22.3285,24.6849
+24,Brazil,Brazil,BRA,South America,Americas,209469333,-14.235,-51.9253
+25,Brunei,Brunei,BRN,Asia,Western Pacific,428962,4.5353,114.7277
+26,Bulgaria,Bulgaria,BGR,Europe,Europe,7000039,42.7339,25.4858
+27,Burkina Faso,Burkina Faso,BFA,Africa,Africa,19751535,12.2383,-1.5616
+28,Burundi,Burundi,BDI,Africa,Africa,11175378,-3.3731,29.9189
+29,Cabo Verde,Cabo Verde,CPV,Africa,Africa,543767,16.5388,-23.0418
+30,Cambodia,Cambodia,KHM,Asia,Western Pacific,16249798,11.55,104.9167
+31,Cameroon,Cameroon,CMR,Africa,Africa,25216237,3.848,11.5021
+32,Canada,Canada,CAN,North America,Americas,37058856,53.213,-93.2909
+33,Central African Republic,Central African Republic,CAF,Africa,Africa,4666377,6.6111,20.9394
+34,Chad,Chad,TCD,Africa,Africa,15477751,15.4542,18.7322
+35,Chile,Chile,CHL,South America,Americas,18729160,-35.6751,-71.543
+36,China,China,CHN,Asia,Western Pacific,1411778724,32.8876,111.786
+37,Colombia,Colombia,COL,South America,Americas,49648685,4.5709,-74.2973
+38,Comoros,Comoros,COM,Africa,Africa,832322,-11.6455,43.3333
+39,Costa Rica,Costa Rica,CRI,North America,Americas,4999441,9.7489,-83.7534
+40,Croatia,Croatia,HRV,Europe,Europe,3871833,45.1,15.2
+41,Cuba,Cuba,CUB,North America,Americas,11338138,21.5218,-77.7812
+42,Cyprus,Cyprus,CYP,Europe,Europe,1189265,35.1264,33.4299
+43,Czechia,Czechia,CZE,Europe,Europe,10625695,49.8175,15.473
+44,Democratic Republic of the Congo,Congo (Kinshasa),COD,Africa,Africa,84068091,-4.0383,21.7587
+45,Denmark,Denmark,DNK,Europe,Europe,5797446,59.0782,1.295
+46,Djibouti,Djibouti,DJI,Africa,Eastern Mediterranean,958920,11.8251,42.5903
+47,Dominica,Dominica,DMA,North America,Americas,71625,15.415,-61.371
+48,Dominican Republic,Dominican Republic,DOM,North America,Americas,10627165,18.7357,-70.1627
+49,Ecuador,Ecuador,ECU,South America,Americas,17084357,-1.8312,-78.1834
+50,Egypt,Egypt,EGY,Africa,Eastern Mediterranean,98423595,26.8206,30.8025
+51,El Salvador,El Salvador,SLV,North America,Americas,6420744,13.7942,-88.8965
+52,Equatorial Guinea,Equatorial Guinea,GNQ,Africa,Africa,1308974,1.6508,10.2679
+53,Eritrea,Eritrea,ERI,Africa,Africa,6209262,15.1794,39.7823
+54,Estonia,Estonia,EST,Europe,Europe,1320884,58.5953,25.0136
+55,Eswatini,Eswatini,SWZ,Africa,Africa,1136191,-26.5225,31.4659
+56,Ethiopia,Ethiopia,ETH,Africa,Africa,109224559,9.145,40.4897
+57,Fiji,Fiji,FJI,Oceania,Western Pacific,883483,-17.7134,178.065
+58,Finland,Finland,FIN,Europe,Europe,5518050,61.9241,25.7482
+59,France,France,FRA,Europe,Europe,66987244,8.3089,5.4583
+60,Gabon,Gabon,GAB,Africa,Africa,2119275,-0.8037,11.6094
+61,Gambia,Gambia,GMB,Africa,Africa,2280102,13.4432,-15.3101
+62,Georgia,Georgia,GEO,Asia,Europe,3704500,42.3154,43.3569
+63,Germany,Germany,DEU,Europe,Europe,82927922,51.1657,10.4515
+64,Ghana,Ghana,GHA,Africa,Africa,29767108,7.9465,-1.0232
+65,Greece,Greece,GRC,Europe,Europe,10727668,39.0742,21.8243
+66,Greenland,Greenland,GRL,North America,Europe,56025,71.7069,-42.6043
+67,Grenada,Grenada,GRD,North America,Americas,111454,12.1165,-61.679
+68,Guatemala,Guatemala,GTM,North America,Americas,17247807,15.7835,-90.2308
+69,Guinea,Guinea,GIN,Africa,Africa,12414318,9.9456,-9.6966
+70,Guinea-Bissau,Guinea-Bissau,GNB,Africa,Africa,1874309,11.8037,-15.1804
+71,Guyana,Guyana,GUY,South America,Americas,779004,4.8604,-58.9302
+72,Haiti,Haiti,HTI,North America,Americas,11123176,18.9712,-72.2852
+73,Honduras,Honduras,HND,North America,Americas,9587522,15.2,-86.2419
+74,Hungary,Hungary,HUN,Europe,Europe,9768785,47.1625,19.5033
+75,Iceland,Iceland,ISL,Europe,Europe,353574,64.9631,-19.0208
+76,India,India,IND,Asia,South-East Asia,1352617328,20.5937,78.9629
+77,Indonesia,Indonesia,IDN,Asia,South-East Asia,267663435,-0.7893,113.9213
+78,Iran,Iran,IRN,Asia,Eastern Mediterranean,81800269,32.4279,53.688
+79,Iraq,Iraq,IRQ,Asia,Eastern Mediterranean,38433600,33.2232,43.6793
+80,Ireland,Ireland,IRL,Europe,Europe,4853506,53.1424,-7.6921
+81,Israel,Israel,ISR,Asia,Europe,8883800,31.0461,34.8516
+82,Italy,Italy,ITA,Europe,Europe,60431283,41.8719,12.5674
+83,Ivory Coast,Cote d'Ivoire,CIV,Africa,Africa,25069229,7.54,-5.5471
+84,Jamaica,Jamaica,JAM,North America,Americas,2934855,18.1096,-77.2975
+85,Japan,Japan,JPN,Asia,Western Pacific,126529100,36.2048,138.2529
+86,Jordan,Jordan,JOR,Asia,Eastern Mediterranean,9956011,31.24,36.51
+87,Kazakhstan,Kazakhstan,KAZ,Asia,Europe,18276499,48.0196,66.9237
+88,Kenya,Kenya,KEN,Africa,Africa,51393010,-0.0236,37.9062
+89,Kosovo,Kosovo,XKX,Europe,Europe,1845300,42.6026,20.903
+90,Kuwait,Kuwait,KWT,Asia,Eastern Mediterranean,4137309,29.3117,47.4818
+91,Kyrgyzstan,Kyrgyzstan,KGZ,Asia,Europe,6315800,41.2044,74.7661
+92,Laos,Laos,LAO,Asia,Western Pacific,7061507,19.8563,102.4955
+93,Latvia,Latvia,LVA,Europe,Europe,1926542,56.8796,24.6032
+94,Lebanon,Lebanon,LBN,Asia,Eastern Mediterranean,6848925,33.8547,35.8623
+95,Lesotho,Lesotho,LSO,Africa,Africa,2108132,-29.61,28.2336
+96,Liberia,Liberia,LBR,Africa,Africa,4818977,6.4281,-9.4295
+97,Libya,Libya,LBY,Africa,Eastern Mediterranean,6678567,26.3351,17.2283
+98,Liechtenstein,Liechtenstein,LIE,Europe,Europe,37910,47.14,9.55
+99,Lithuania,Lithuania,LTU,Europe,Europe,2789533,55.1694,23.8813
+100,Luxembourg,Luxembourg,LUX,Europe,Europe,607728,49.8153,6.1296
+101,Madagascar,Madagascar,MDG,Africa,Africa,26262368,-18.7669,46.8691
+102,Malawi,Malawi,MWI,Africa,Africa,17563749,-13.2543,34.3015
+103,Malaysia,Malaysia,MYS,Asia,Western Pacific,31528585,4.2105,101.9758
+104,Maldives,Maldives,MDV,Asia,South-East Asia,515696,3.2028,73.2207
+105,Mali,Mali,MLI,Africa,Africa,19077690,17.5707,-3.9962
+106,Malta,Malta,MLT,Europe,Europe,483530,35.9375,14.3754
+107,Mauritania,Mauritania,MRT,Africa,Africa,4403319,21.0079,-10.9408
+108,Mauritius,Mauritius,MUS,Africa,Africa,1265303,-20.3484,57.5522
+109,Mexico,Mexico,MEX,North America,Americas,126190788,23.6345,-102.5528
+110,Moldova,Moldova,MDA,Europe,Europe,3545883,47.4116,28.3699
+111,Monaco,Monaco,MCO,Europe,Europe,38682,43.7333,7.4167
+112,Mongolia,Mongolia,MNG,Asia,Western Pacific,3170208,46.8625,103.8467
+113,Montenegro,Montenegro,MNE,Europe,Europe,622345,42.7087,19.3744
+114,Morocco,Morocco,MAR,Africa,Eastern Mediterranean,36029138,31.7917,-7.0926
+115,Mozambique,Mozambique,MOZ,Africa,Africa,29495962,-18.6657,35.5296
+116,Myanmar,Burma,MMR,Asia,South-East Asia,53708395,21.9162,95.956
+117,Namibia,Namibia,NAM,Africa,Africa,2448255,-22.9576,18.4904
+118,Nepal,Nepal,NPL,Asia,South-East Asia,28087871,28.1667,84.25
+119,Netherlands,Netherlands,NLD,Europe,Europe,17231017,23.7165,-49.1804
+120,New Zealand,New Zealand,NZL,Oceania,Western Pacific,4885500,-40.9006,174.886
+121,Nicaragua,Nicaragua,NIC,North America,Americas,6465513,12.8654,-85.2072
+122,Niger,Niger,NER,Africa,Africa,22442948,17.6078,8.0817
+123,Nigeria,Nigeria,NGA,Africa,Africa,195874740,9.082,8.6753
+124,North Macedonia,North Macedonia,MKD,Europe,Europe,2082958,41.6086,21.7453
+125,Norway,Norway,NOR,Europe,Europe,5314336,60.472,8.4689
+126,Oman,Oman,OMN,Asia,Eastern Mediterranean,4829483,21.5126,55.9233
+127,Pakistan,Pakistan,PAK,Asia,Eastern Mediterranean,212215030,30.3753,69.3451
+128,Panama,Panama,PAN,North America,Americas,4176873,8.538,-80.7821
+129,Papua New Guinea,Papua New Guinea,PNG,Oceania,Western Pacific,8606316,-6.315,143.9555
+130,Paraguay,Paraguay,PRY,South America,Americas,6956071,-23.4425,-58.4438
+131,Peru,Peru,PER,South America,Americas,31989256,-9.19,-75.0152
+132,Philippines,Philippines,PHL,Asia,Western Pacific,106651922,12.8797,121.774
+133,Poland,Poland,POL,Europe,Europe,37978548,51.9194,19.1451
+134,Portugal,Portugal,PRT,Europe,Europe,10281762,39.3999,-8.2245
+135,Qatar,Qatar,QAT,Asia,Eastern Mediterranean,2781677,25.3548,51.1839
+136,Republic of the Congo,Congo (Brazzaville),COG,Africa,Africa,5244363,-0.228,15.8277
+137,Romania,Romania,ROU,Europe,Europe,19473936,45.9432,24.9668
+138,Russia,Russia,RUS,Europe,Europe,144478050,61.524,105.3188
+139,Rwanda,Rwanda,RWA,Africa,Africa,12301939,-1.9403,29.8739
+140,Saint Kitts and Nevis,Saint Kitts and Nevis,KNA,North America,Americas,52441,17.3578,-62.783
+141,Saint Lucia,Saint Lucia,LCA,North America,Americas,181889,13.9094,-60.9789
+142,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,VCT,North America,Americas,110211,12.9843,-61.2872
+143,San Marino,San Marino,SMR,Europe,Europe,33785,43.9424,12.4578
+144,Sao Tome and Principe,Sao Tome and Principe,STP,Africa,Africa,197700,0.1864,6.6131
+145,Saudi Arabia,Saudi Arabia,SAU,Asia,Eastern Mediterranean,33699947,23.8859,45.0792
+146,Senegal,Senegal,SEN,Africa,Africa,15854360,14.4974,-14.4524
+147,Serbia,Serbia,SRB,Europe,Europe,6982084,44.0165,21.0059
+148,Seychelles,Seychelles,SYC,Africa,Africa,96762,-4.6796,55.492
+149,Sierra Leone,Sierra Leone,SLE,Africa,Africa,7650154,8.4606,-11.7799
+150,Singapore,Singapore,SGP,Asia,Western Pacific,5638676,1.2833,103.8333
+151,Slovakia,Slovakia,SVK,Europe,Europe,5447011,48.669,19.699
+152,Slovenia,Slovenia,SVN,Europe,Europe,2067372,46.1512,14.9955
+153,Somalia,Somalia,SOM,Africa,Eastern Mediterranean,15008154,5.1521,46.1996
+154,South Africa,South Africa,ZAF,Africa,Africa,57779622,-30.5595,22.9375
+155,South Korea,South Korea,KOR,Asia,Western Pacific,51635256,35.9078,127.7669
+156,South Sudan,South Sudan,SSD,Africa,Africa,8260490,6.877,31.307
+157,Spain,Spain,ESP,Europe,Europe,46723749,40.4637,-3.7492
+158,Sri Lanka,Sri Lanka,LKA,Asia,South-East Asia,21670000,7.8731,80.7718
+159,Sudan,Sudan,SDN,Africa,Eastern Mediterranean,41801533,12.8628,30.2176
+160,Suriname,Suriname,SUR,South America,Americas,575991,3.9193,-56.0278
+161,Sweden,Sweden,SWE,Europe,Europe,10183175,60.1282,18.6435
+162,Switzerland,Switzerland,CHE,Europe,Europe,8516543,46.8182,8.2275
+163,Syria,Syria,SYR,Asia,Eastern Mediterranean,16906283,34.8021,38.9968
+164,Taiwan,Taiwan*,TWN,Asia,Western Pacific,23451837,23.7,121.0
+165,Tajikistan,Tajikistan,TJK,Asia,Europe,9100837,38.861,71.2761
+166,Tanzania,Tanzania,TZA,Africa,Africa,56318348,-6.369,34.8888
+167,Thailand,Thailand,THA,Asia,South-East Asia,69428524,15.87,100.9925
+168,Timor-Leste,Timor-Leste,TLS,Oceania,South-East Asia,1267972,-8.8742,125.7275
+169,Togo,Togo,TGO,Africa,Africa,7889094,8.6195,0.8248
+170,Trinidad and Tobago,Trinidad and Tobago,TTO,North America,Americas,1389858,10.6918,-61.2225
+171,Tunisia,Tunisia,TUN,Africa,Eastern Mediterranean,11565204,33.8869,9.5375
+172,Turkey,Turkey,TUR,Asia,Europe,82319724,38.9637,35.2433
+173,Uganda,Uganda,UGA,Africa,Africa,42723139,1.3733,32.2903
+174,Ukraine,Ukraine,UKR,Europe,Europe,40000000,48.3794,31.1656
+175,United Arab Emirates,United Arab Emirates,ARE,Asia,Eastern Mediterranean,9630959,23.4241,53.8478
+176,United Kingdom,United Kingdom,GBR,Europe,Europe,66488991,24.5482,-43.9022
+177,United States,US,USA,North America,Americas,327167434,40.0,-100.0
+178,Uruguay,Uruguay,URY,South America,Americas,3449299,-32.5228,-55.7658
+179,Uzbekistan,Uzbekistan,UZB,Asia,Europe,32955400,41.3775,64.5853
+180,Vatican City,Holy See,VAT,Europe,Europe,921,41.9029,12.4534
+181,Venezuela,Venezuela,VEN,South America,Americas,28870195,6.4238,-66.5897
+182,Vietnam,Vietnam,VNM,Asia,Western Pacific,95540395,14.0583,108.2772
+183,West Bank and Gaza,West Bank and Gaza,PSE,Asia,Eastern Mediterranean,4569087,31.9522,35.2332
+184,Western Sahara,Western Sahara,ESH,Africa,Africa,273008,24.2155,-12.8858
+185,Yemen,Yemen,YEM,Asia,Eastern Mediterranean,28498687,15.5527,48.5164
+186,Zambia,Zambia,ZMB,Africa,Africa,17351822,-13.1339,27.8493
+187,Zimbabwe,Zimbabwe,ZWE,Africa,Africa,16868409,-19.0154,29.1549

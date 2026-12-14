@@ -1,0 +1,78 @@
+table dim_location
+	lineageTag: 39ddf040-9a8a-5831-aa40-151694ee0f88
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c705a70-e2a0-5bbc-b75e-f416163cf10d
+		summarizeBy: none
+		sourceColumn: location_id
+
+	column country_name
+		dataType: string
+		dataCategory: Country
+		lineageTag: f02c5249-8efb-502c-9bf5-5576cf3108ae
+		summarizeBy: none
+		sourceColumn: country_name
+
+	column source_country_name
+		dataType: string
+		lineageTag: 20660efb-1052-5ad9-8f74-619bd76dc232
+		summarizeBy: none
+		sourceColumn: source_country_name
+
+	column iso3
+		dataType: string
+		dataCategory: Country
+		lineageTag: 8fd58a85-1818-570a-9f87-a695c0408095
+		summarizeBy: none
+		sourceColumn: iso3
+
+	column continent
+		dataType: string
+		dataCategory: Continent
+		lineageTag: da0a6a4f-b233-5b11-85d2-28864bb399dc
+		summarizeBy: none
+		sourceColumn: continent
+
+	column who_region
+		dataType: string
+		lineageTag: b0d66f40-6337-5e21-b882-9d1f0e0e3b47
+		summarizeBy: none
+		sourceColumn: who_region
+
+	column population
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e47f980d-f0bc-50bd-b519-6919f2115a0c
+		summarizeBy: sum
+		sourceColumn: population
+
+	column latitude
+		dataType: double
+		dataCategory: Latitude
+		lineageTag: 72533c7a-47b5-541c-99c9-907b68101147
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		dataCategory: Longitude
+		lineageTag: 6df93b48-c407-55ae-beed-bc239cde320e
+		summarizeBy: none
+		sourceColumn: longitude
+
+	partition dim_location = m
+		mode: import
+		source =
+			let
+			    Source   = Csv.Document(File.Contents(DataFolder & "\dim_location.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+			    Typed    = Table.TransformColumnTypes(Promoted, {
+			        {"location_id", Int64.Type}, {"country_name", type text}, {"source_country_name", type text}, {"iso3", type text},
+			        {"continent", type text}, {"who_region", type text}, {"population", Int64.Type},
+			        {"latitude", type number}, {"longitude", type number}}, "en-US")
+			in
+			    Typed
+
+	annotation PBI_ResultType = Table
